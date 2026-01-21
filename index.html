@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设备操作视频指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(50, 100, 150, 0.12);
+            overflow: hidden;
+            margin-top: 20px;
+            border: 1px solid rgba(200, 215, 230, 0.8);
+        }
+        .header {
+            background: linear-gradient(to right, #2c6fb7, #3a8bd9);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            border-bottom: 1px solid #2a65a0;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 宽高比 */
+            background-color: #000;
+        }
+        #instructionVideo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .controls {
+            padding: 20px 30px 30px 30px;
+            text-align: center;
+            background-color: #f9fbfd;
+            border-top: 1px solid #eee;
+        }
+        .btn {
+            background: linear-gradient(to bottom, #3a8bd9, #2c6fb7);
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            margin: 0 8px 10px 8px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(44, 111, 183, 0.3);
+            min-width: 140px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(44, 111, 183, 0.4);
+        }
+        .btn:active {
+            transform: translateY(1px);
+        }
+        .btn-secondary {
+            background: linear-gradient(to bottom, #6c757d, #5a6268);
+            box-shadow: 0 4px 10px rgba(108, 117, 125, 0.3);
+        }
+        .btn-secondary:hover {
+            box-shadow: 0 6px 14px rgba(108, 117, 125, 0.4);
+        }
+        .instructions {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f0f8ff;
+            border-radius: 12px;
+            border-left: 5px solid #3a8bd9;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #444;
+        }
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            padding: 15px;
+        }
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            .header {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .controls {
+                padding: 20px;
+            }
+            .btn {
+                display: block;
+                width: 100%;
+                max-width: 280px;
+                margin: 10px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>自体回收机操作视频</h1>
+            <p>请仔细观看以下操作指南，确保安全规范使用设备</p>
+        </div>
+        <div class="video-wrapper">
+            <video id="instructionVideo" controls playsinline>
+                您的浏览器不支持 HTML5 视频标签。
+            </video>
+        </div>
+        <div class="controls">
+            <button class="btn" onclick="playVideo()">▶ 播放视频</button>
+            <button class="btn btn-secondary" onclick="pauseVideo()">⏸ 暂停</button>
+            <button class="btn btn-secondary" onclick="replayVideo()">↺ 重新播放</button>
+        </div>
+        <div class="instructions">
+            <p><strong>使用说明：</strong></p>
+            <p>1. 点击「播放视频」按钮开始观看操作指南。</p>
+            <p>2. 视频播放过程中，可以使用视频底部的进度条、音量控制等标准播放器功能。</p>
+            <p>3. 如需重复观看某一段落，可拖动进度条或点击「重新播放」按钮。</p>
+            <p>4. 本页面已适配手机、平板及电脑访问，请确保在光线充足的环境中观看。</p>
+        </div>
+    </div>
+    <div class="footer">
+        <p>© 2026 设备操作培训 · 触碰 NFC 卡片即可再次访问此页面</p>
+    </div>
+
+    <script>
+        // !!!重要：请将以下链接替换为您自己的视频链接!!!
+        const videoUrl = "https://your-hospital-touch-learn.oss-cn-guangzhou.aliyuncs.com/%E8%87%AA%E4%BD%93%E5%9B%9E%E6%94%B6%E6%9C%BA%E6%93%8D%E4%BD%9C%E8%A7%86%E9%A2%91.mp4";
+
+        // 获取视频元素
+        const videoElement = document.getElementById('instructionVideo');
+        
+        // 设置视频源
+        videoElement.src = videoUrl;
+        
+        // 预加载视频元数据（如时长、尺寸）
+        videoElement.load();
+
+        // 播放视频函数
+        function playVideo() {
+            videoElement.play().catch(error => {
+                console.error("视频播放失败:", error);
+                alert("视频播放失败，请检查网络连接或视频链接。");
+            });
+        }
+
+        // 暂停视频函数
+        function pauseVideo() {
+            videoElement.pause();
+        }
+
+        // 重新播放视频函数
+        function replayVideo() {
+            videoElement.currentTime = 0;
+            videoElement.play().catch(error => {
+                console.error("视频播放失败:", error);
+            });
+        }
+
+        // 页面加载完成后尝试自动播放（静音状态下，遵循浏览器策略）
+        window.addEventListener('load', function() {
+            videoElement.muted = true; // 自动播放通常需要静音
+            videoElement.play().then(() => {
+                // 自动播放成功，恢复音量
+                videoElement.muted = false;
+            }).catch(error => {
+                // 自动播放被阻止，这是正常现象
+                console.log("自动播放未启用，等待用户交互。");
+                videoElement.muted = false;
+            });
+        });
+
+        // 监听视频错误
+        videoElement.addEventListener('error', function(e) {
+            console.error("视频加载错误:", videoElement.error);
+            alert("视频加载失败，请检查链接是否正确且视频格式受支持。");
+        });
+    </script>
+</body>
+</html>
